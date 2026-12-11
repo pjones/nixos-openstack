@@ -20,11 +20,15 @@
           ];
         };
 
+        # A module for creating bootable images:
+        flake.nixosModules.image = import ./openstack-image.nix inputs;
+
         # This is for building the example OpenStack image:
-        flake.nixosConfigurations.openstack = inputs.nixpkgs.lib.nixosSystem {
+        flake.nixosConfigurations.image = inputs.nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
             { system.stateVersion = "26.11"; }
+            self.nixosModules.image
             self.nixosModules.openstack
           ];
         };
@@ -35,7 +39,7 @@
             # Example of how you can build the OpenStack image from
             # your own configuration, or if you want to use this base
             # module.
-            packages.image = self.nixosConfigurations.openstack.config.system.build.images.openstack;
+            packages.image = self.nixosConfigurations.image.config.system.build.images.openstack;
 
             # Allows a simple `nix build`:
             packages.default = self.packages.${system}.image;
