@@ -16,38 +16,50 @@ in
     };
   };
 
-  config = {
-    services.qemuGuest.enable = true;
+  config = lib.mkMerge [
+    {
+      services.qemuGuest.enable = true;
 
-    users.users.${cfg.user} = {
-      isNormalUser = true;
-      extraGroups = [ "wheel" ];
-    };
-
-    systemd.network.enable = true;
-    services.resolved.settings.Resolve.DNSSEC = true;
-    networking.useDHCP = false;
-    networking.dhcpcd.enable = false;
-
-    services.cloud-init = {
-      enable = true;
-      network.enable = true;
-
-      settings = {
-        output.all = "> /var/log/cloud-init-output.log";
-        manage_etc_hosts = false;
-
-        system_info.default_user = {
-          name = cfg.user;
-          lock_passwd = true;
-          groups = [ "wheel" ];
-        };
-
-        users = [
-          "default"
-          "root"
-        ];
+      users.users.${cfg.user} = {
+        isNormalUser = true;
+        extraGroups = [ "wheel" ];
       };
-    };
-  };
+
+      systemd.network.enable = true;
+      services.resolved.settings.Resolve.DNSSEC = true;
+      networking.useDHCP = false;
+      networking.dhcpcd.enable = false;
+
+      services.cloud-init = {
+        enable = true;
+        network.enable = true;
+
+        settings = {
+          output.all = "> /var/log/cloud-init-output.log";
+          manage_etc_hosts = false;
+
+          system_info.default_user = lib.mkDefault {
+            name = cfg.user;
+            lock_passwd = true;
+            groups = [ "wheel" ];
+          };
+
+          users = lib.mkOverride 900 [
+            "default"
+            "root"
+          ];
+        };
+      };
+    }
+
+    (lib.mkIf config.security.sudo.enable {
+      # User has no password.
+      security.sudo.wheelNeedsPassword = lib.mkDefault false;
+    })
+
+    (lib.mkIf config.security.run0.enable {
+      # User has no password.
+      security.run0.wheelNeedsPassword = lib.mkDefault false;
+    })
+  ];
 }
