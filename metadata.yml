@@ -1,0 +1,14 @@
+hw_scsi_model:  virtio-scsi
+hw_disk_bus:  scsi
+hw_vif_multiqueue_enabled:  true
+hw_qemu_guest_agent:  yes
+hypervisor_type:  kvm
+img_config_drive:  optional
+hw_machine_type:  q35
+hw_firmware_type:  uefi
+os_require_quiesce:  yes
+os_type:  linux
+
+# These are "Custom" settings
+os_admin_user:  nixos # see nixos-openstack.user
+os_distro:  nixos

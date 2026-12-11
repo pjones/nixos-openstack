@@ -31,22 +31,6 @@ nix build .#nixosConfigurations.HOST.config.system.build.images.openstack
 
 ## Required Metadata
 
-When creating a new image in the OpenStack GUI you will also need to set the following metadata:
-
-|                         Key | Value                                               |
-|----------------------------:|:----------------------------------------------------|
-|             `hw_scsi_model` | `virtio-scsi`                                       |
-|               `hw_disk_bus` | `scsi`                                              |
-| `hw_vif_multiqueue_enabled` | `true`                                              |
-|       `hw_qemu_guest_agent` | `yes`                                               |
-|           `hypervisor_type` | `kvm`                                               |
-|          `img_config_drive` | `optional`                                          |
-|           `hw_machine_type` | `q35`                                               |
-|          `hw_firmware_type` | `uefi`                                              |
-|        `os_require_quiesce` | `yes`                                               |
-|                   `os_type` | `linux`                                             |
-|             `os_admin_user` | `nixos` (see `nixos-openstack.user`) |
-|                 `os_distro` | `nixos`                                             |
-
+When creating a new image in the OpenStack GUI you will also need to set the appropriate metadata.  Use the settings from the `metadata.yml` file in this repository.
 
 [cloudnull]: https://github.com/cloudnull/nixos-openstack
