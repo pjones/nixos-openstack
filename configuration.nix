@@ -14,10 +14,17 @@ in
       default = "nixos";
       description = "The default user account";
     };
+
+    small = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Try to make the image as small as possible";
+    };
   };
 
   config = lib.mkMerge [
     {
+      openstack.efi = true;
       services.qemuGuest.enable = true;
 
       users.users.${cfg.user} = {
@@ -51,6 +58,10 @@ in
         };
       };
     }
+
+    (lib.mkIf cfg.small {
+      documentation.enable = lib.mkForce false;
+    })
 
     (lib.mkIf config.security.sudo.enable {
       # User has no password.

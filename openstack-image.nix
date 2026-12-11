@@ -9,12 +9,6 @@ inputs:
 }:
 {
 
-  # Try to make the image as small as possible:
-  documentation.enable = lib.mkForce false;
-
-  # Use UEFI:
-  openstack.efi = true;
-
   # Unfortunately we need to override the default image module to use
   # qcow2-compressed and to disable channel copying.
   system.build.openstackImage = lib.mkForce (
